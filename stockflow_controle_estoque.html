@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockFlow | Controle de Estoque</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--blue2:#1d4ed8;--bg:#f3f6fb;--ink:#182536;--muted:#64748b;--line:#dce4ef;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#101f35,#244b78)}
+.auth-card{background:white;width:min(440px,100%);padding:34px;border-radius:18px;box-shadow:0 24px 70px #07172c66}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--blue);display:grid;place-items:center;color:white;font-weight:800;font-size:20px}.brand h1{font-size:21px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+h2{margin:0 0 6px;font-size:23px}.sub{color:var(--muted);margin:0 0 22px}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;background:white;outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb1c}
+.btn{border:0;border-radius:8px;padding:10px 15px;font-weight:650;background:var(--blue);color:white}.btn:hover{background:var(--blue2)}.btn.block{width:100%;padding:12px}.btn.secondary{background:#e8eef7;color:#23364f}.btn.danger{background:#fee2e2;color:#991b1b}.btn.small{padding:7px 10px;font-size:12px}.link-btn{border:0;background:none;color:var(--blue);font-weight:650;padding:8px 0}.auth-foot{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}.hint{background:#eff6ff;border:1px solid #bfdbfe;padding:10px 12px;border-radius:8px;font-size:12px;color:#1e40af;margin-top:18px}.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}.success{color:var(--green);font-size:13px;margin:10px 0}
+.app{min-height:100vh}.topbar{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.topbar .brand{margin:0}.topbar .brand-mark{width:36px;height:36px}.topbar .brand h1{font-size:18px}.user-area{display:flex;align-items:center;gap:14px;font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:800}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 66px)}aside{background:var(--navy);padding:22px 14px;color:#dbeafe}.nav-label{text-transform:uppercase;font-size:10px;letter-spacing:1.2px;color:#91a5bf;padding:8px 12px}.nav-btn{width:100%;display:flex;gap:11px;align-items:center;text-align:left;border:0;background:transparent;color:#dbeafe;padding:11px 12px;border-radius:8px;margin:3px 0}.nav-btn:hover,.nav-btn.active{background:#29415f;color:white}.nav-icon{width:19px;text-align:center}.main{padding:30px;max-width:1400px;width:100%;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.page-head h2{font-size:25px}.page-head p{color:var(--muted);margin:4px 0 0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:8px}.stat .stat-note{font-size:12px;color:var(--muted);margin-top:2px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}.panel h3{margin:0 0 16px;font-size:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select{padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;min-width:180px;background:white}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1f6;font-size:13px}th{color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#f8fafc}tbody tr:hover{background:#f8fbff}.pill{display:inline-block;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:700}.pill.ok{background:#dcfce7;color:#166534}.pill.low{background:#fef3c7;color:#92400e}.pill.out{background:#fee2e2;color:#991b1b}.actions{display:flex;gap:6px}.empty{text-align:center;color:var(--muted);padding:30px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.form-actions{display:flex;gap:10px;margin-top:18px}.notice{padding:11px 13px;border-radius:8px;background:#eff6ff;color:#1e40af;font-size:13px;margin-bottom:16px}.toast{position:fixed;right:24px;bottom:24px;background:#14243a;color:white;padding:13px 18px;border-radius:9px;box-shadow:0 8px 30px #0003;z-index:20}.stock-number{font-weight:750}.low-text{color:var(--amber)}@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:8px}.nav-label{display:none}.nav-btn{white-space:nowrap;width:auto}.main{padding:20px}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.topbar{padding:0 14px}.user-area span{display:none}.main{padding:14px}.cards{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:23px}.form-grid{grid-template-columns:1fr}.page-head{flex-direction:column}}
+</style>
+</head>
+<body>
+<section id="login-screen" class="auth-wrap">
+ <div class="auth-card">
+  <div class="brand"><div class="brand-mark">S</div><div><h1>StockFlow</h1><p>GESTÃO INTELIGENTE DE ESTOQUE</p></div></div>
+  <h2>Bem-vindo de volta</h2><p class="sub">Entre com seus dados para acessar o sistema.</p>
+  <form id="login-form" data-cy="login-form">
+   <div class="field"><label for="login-email">E-mail</label><input id="login-email" data-cy="login-email" type="email" placeholder="seu@email.com" required autocomplete="username"></div>
+   <div class="field"><label for="login-password">Senha</label><input id="login-password" data-cy="login-password" type="password" placeholder="Digite sua senha" required autocomplete="current-password"></div>
+   <div id="login-error" class="error" data-cy="login-error"></div>
+   <button class="btn block" type="submit" data-cy="login-submit">Entrar no sistema</button>
+  </form>
+  <div class="auth-foot">Ainda não tem acesso? <button class="link-btn" id="go-register" data-cy="go-register">Criar uma conta</button></div>
+  <div class="hint">Acesso para testes: <b>admin@stockflow.com</b> / <b>123456</b></div>
+ </div>
+</section>
+
+<section id="register-screen" class="auth-wrap hidden">
+ <div class="auth-card">
+  <div class="brand"><div class="brand-mark">S</div><div><h1>StockFlow</h1><p>GESTÃO INTELIGENTE DE ESTOQUE</p></div></div>
+  <h2>Criar usuário</h2><p class="sub">Preencha os dados para solicitar acesso.</p>
+  <form id="register-form" data-cy="register-form">
+   <div class="field"><label for="register-name">Nome completo</label><input id="register-name" data-cy="register-name" required placeholder="Ex.: Maria Silva"></div>
+   <div class="field"><label for="register-email">E-mail</label><input id="register-email" data-cy="register-email" type="email" required placeholder="nome@empresa.com"></div>
+   <div class="field"><label for="register-role">Perfil de acesso</label><select id="register-role" data-cy="register-role"><option value="Operador">Operador</option><option value="Administrador">Administrador</option></select></div>
+   <div class="field"><label for="register-password">Senha</label><input id="register-password" data-cy="register-password" type="password" minlength="6" required placeholder="Mínimo de 6 caracteres"></div>
+   <div class="field"><label for="register-confirm">Confirmar senha</label><input id="register-confirm" data-cy="register-confirm" type="password" minlength="6" required placeholder="Repita a senha"></div>
+   <div id="register-error" class="error" data-cy="register-error"></div>
+   <button class="btn block" type="submit" data-cy="register-submit">Cadastrar usuário</button>
+  </form>
+  <div class="auth-foot">Já possui acesso? <button class="link-btn" id="back-login" data-cy="back-login">Voltar para o login</button></div>
+ </div>
+</section>
+
+<div id="app-screen" class="app hidden">
+ <header class="topbar"><div class="brand"><div class="brand-mark">S</div><div><h1>StockFlow</h1><p>CONTROLE DE ESTOQUE</p></div></div><div class="user-area"><div class="avatar" id="user-avatar" data-cy="user-avatar">A</div><span id="top-user-name" data-cy="top-user-name">Administrador</span><button class="btn secondary small" id="logout-button" data-cy="logout-button">Sair</button></div></header>
+ <div class="layout">
+  <aside>
+   <div class="nav-label">Menu principal</div>
+   <button class="nav-btn active" data-page="dashboard" data-cy="nav-dashboard"><span class="nav-icon">▦</span> Visão geral</button>
+   <button class="nav-btn" data-page="product-form" data-cy="nav-new-product"><span class="nav-icon">＋</span> Novo produto</button>
+   <button class="nav-btn" data-page="inventory" data-cy="nav-inventory"><span class="nav-icon">▤</span> Consulta de estoque</button>
+   <div class="nav-label">Configurações</div>
+   <button class="nav-btn" data-page="profile" data-cy="nav-profile"><span class="nav-icon">♙</span> Meus dados</button>
+  </aside>
+  <main class="main">
+   <section id="page-dashboard" data-page-view>
+    <div class="page-head"><div><h2>Visão geral</h2><p>Acompanhe os principais indicadores do seu estoque.</p></div><button class="btn" id="dashboard-new-product" data-cy="dashboard-new-product">＋ Novo produto</button></div>
+    <div class="cards">
+     <div class="stat"><small>Produtos cadastrados</small><strong id="stat-products" data-cy="stat-products">0</strong><div class="stat-note">Itens diferentes no catálogo</div></div>
+     <div class="stat"><small>Unidades em estoque</small><strong id="stat-units" data-cy="stat-units">0</strong><div class="stat-note">Quantidade total disponível</div></div>
+     <div class="stat"><small>Estoque baixo</small><strong id="stat-low" data-cy="stat-low">0</strong><div class="stat-note">Abaixo do limite mínimo</div></div>
+     <div class="stat"><small>Sem estoque</small><strong id="stat-out" data-cy="stat-out">0</strong><div class="stat-note">Produtos indisponíveis</div></div>
+    </div>
+    <div class="panel"><h3>Produtos que exigem atenção</h3><div class="table-wrap"><table data-cy="dashboard-table"><thead><tr><th>Produto</th><th>Categoria</th><th>Quantidade</th><th>Status</th></tr></thead><tbody id="dashboard-alerts"></tbody></table></div></div>
+    <div class="panel"><h3>Atalhos</h3><div class="toolbar"><button class="btn secondary" data-cy="shortcut-inventory" id="shortcut-inventory">Consultar estoque</button><button class="btn secondary" data-cy="shortcut-profile" id="shortcut-profile">Atualizar meus dados</button></div></div>
+   </section>
+
+   <section id="page-product-form" class="hidden" data-page-view>
+    <div class="page-head"><div><h2 id="product-form-title" data-cy="product-form-title">Cadastro de produto</h2><p>Adicione um novo item ao catálogo de estoque.</p></div></div>
+    <div class="panel"><div id="product-feedback" class="success" data-cy="product-feedback"></div>
+     <form id="product-form" data-cy="product-form">
+      <input type="hidden" id="product-id">
+      <div class="form-grid">
+       <div class="field"><label for="product-name">Nome do produto *</label><input id="product-name" data-cy="product-name" required placeholder="Ex.: Teclado sem fio"></div>
+       <div class="field"><label for="product-sku">Código / SKU *</label><input id="product-sku" data-cy="product-sku" required placeholder="Ex.: TEC-001"></div>
+       <div class="field"><label for="product-category">Categoria *</label><select id="product-category" data-cy="product-category" required><option value="">Selecione</option><option>Informática</option><option>Escritório</option><option>Eletrônicos</option><option>Limpeza</option><option>Alimentos</option><option>Outros</option></select></div>
+       <div class="field"><label for="product-supplier">Fornecedor</label><input id="product-supplier" data-cy="product-supplier" placeholder="Nome do fornecedor"></div>
+       <div class="field"><label for="product-quantity">Quantidade inicial *</label><input id="product-quantity" data-cy="product-quantity" type="number" min="0" step="1" required placeholder="0"></div>
+       <div class="field"><label for="product-minimum">Estoque mínimo *</label><input id="product-minimum" data-cy="product-minimum" type="number" min="0" step="1" required placeholder="5"></div>
+       <div class="field"><label for="product-price">Preço unitário (R$) *</label><input id="product-price" data-cy="product-price" type="number" min="0" step="0.01" required placeholder="0,00"></div>
+       <div class="field"><label for="product-location">Localização</label><input id="product-location" data-cy="product-location" placeholder="Ex.: Corredor A - Prateleira 2"></div>
+      </div>
+      <div class="form-actions"><button class="btn" type="submit" data-cy="product-save">Salvar produto</button><button class="btn secondary" type="button" id="product-cancel" data-cy="product-cancel">Cancelar</button></div>
+     </form>
+    </div>
+   </section>
+
+   <section id="page-inventory" class="hidden" data-page-view>
+    <div class="page-head"><div><h2>Consulta de estoque</h2><p>Pesquise, filtre e atualize os produtos cadastrados.</p></div><button class="btn" id="inventory-new-product" data-cy="inventory-new-product">＋ Novo produto</button></div>
+    <div class="panel">
+     <div class="toolbar"><input id="inventory-search" data-cy="inventory-search" placeholder="Buscar por nome ou SKU"><select id="inventory-category" data-cy="inventory-category"><option value="">Todas as categorias</option><option>Informática</option><option>Escritório</option><option>Eletrônicos</option><option>Limpeza</option><option>Alimentos</option><option>Outros</option></select><select id="inventory-status" data-cy="inventory-status"><option value="">Todos os status</option><option value="ok">Disponível</option><option value="low">Estoque baixo</option><option value="out">Sem estoque</option></select><button class="btn secondary" id="clear-filters" data-cy="clear-filters">Limpar filtros</button></div>
+     <div class="table-wrap"><table data-cy="inventory-table"><thead><tr><th>Produto / SKU</th><th>Categoria</th><th>Quantidade</th><th>Estoque mínimo</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead><tbody id="inventory-body" data-cy="inventory-body"></tbody></table></div>
+     <div id="inventory-count" class="stat-note" data-cy="inventory-count" style="margin-top:12px"></div>
+    </div>
+   </section>
+
+   <section id="page-profile" class="hidden" data-page-view>
+    <div class="page-head"><div><h2>Meus dados</h2><p>Atualize suas informações de acesso e identificação.</p></div></div>
+    <div class="panel"><div id="profile-feedback" class="success" data-cy="profile-feedback"></div>
+     <form id="profile-form" data-cy="profile-form">
+      <div class="form-grid">
+       <div class="field"><label for="profile-name">Nome completo *</label><input id="profile-name" data-cy="profile-name" required></div>
+       <div class="field"><label for="profile-email">E-mail *</label><input id="profile-email" data-cy="profile-email" type="email" required></div>
+       <div class="field"><label for="profile-role">Perfil de acesso</label><select id="profile-role" data-cy="profile-role" disabled><option>Administrador</option><option>Operador</option></select></div>
+       <div class="field"><label for="profile-password">Nova senha</label><input id="profile-password" data-cy="profile-password" type="password" minlength="6" placeholder="Deixe em branco para manter"></div>
+       <div class="field"><label for="profile-confirm">Confirmar nova senha</label><input id="profile-confirm" data-cy="profile-confirm" type="password" minlength="6" placeholder="Repita a nova senha"></div>
+      </div>
+      <div id="profile-error" class="error" data-cy="profile-error"></div>
+      <div class="form-actions"><button class="btn" type="submit" data-cy="profile-save">Salvar alterações</button></div>
+     </form>
+    </div>
+   </section>
+  </main>
+ </div>
+</div>
+<div id="toast" class="toast hidden" role="status" data-cy="toast"></div>
+<script>
+const KEY='stockflow_demo_v1';
+const seed={
+ users:[{id:1,name:'Administrador',email:'admin@stockflow.com',role:'Administrador',password:'123456'}],
+ products:[
+  {id:1,name:'Notebook corporativo',sku:'NOTE-001',category:'Informática',supplier:'Tech Distribuidora',quantity:12,minimum:5,price:3599.90,location:'Corredor A - Prateleira 1'},
+  {id:2,name:'Mouse sem fio',sku:'MOU-002',category:'Informática',supplier:'Tech Distribuidora',quantity:4,minimum:8,price:79.90,location:'Corredor A - Prateleira 2'},
+  {id:3,name:'Papel A4',sku:'PAP-003',category:'Escritório',supplier:'Papelaria Central',quantity:0,minimum:10,price:29.50,location:'Corredor B - Prateleira 1'},
+  {id:4,name:'Headset USB',sku:'HEAD-004',category:'Eletrônicos',supplier:'Som & Cia',quantity:18,minimum:5,price:149.00,location:'Corredor C - Prateleira 3'}
+ ],currentUserId:null,nextUserId:2,nextProductId:5
+};
+let db=loadDB();
+function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){return JSON.parse(JSON.stringify(seed))}}
+function saveDB(){localStorage.setItem(KEY,JSON.stringify(db))}
+function byId(id){return document.getElementById(id)}
+function showToast(msg){const t=byId('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2600)}
+function showScreen(screen){['login-screen','register-screen','app-screen'].forEach(id=>byId(id).classList.add('hidden'));byId(screen).classList.remove('hidden')}
+function currentUser(){return db.users.find(u=>u.id===db.currentUserId)}
+function status(p){return p.quantity===0?'out':p.quantity<=p.minimum?'low':'ok'}
+function statusHTML(s){return s==='out'?'<span class="pill out">Sem estoque</span>':s==='low'?'<span class="pill low">Estoque baixo</span>':'<span class="pill ok">Disponível</span>'}
+function money(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function openApp(){const u=currentUser();if(!u){showScreen('login-screen');return}byId('top-user-name').textContent=u.name;byId('user-avatar').textContent=u.name.trim().charAt(0).toUpperCase();showScreen('app-screen');navigate('dashboard')}
+function navigate(page){document.querySelectorAll('[data-page-view]').forEach(x=>x.classList.add('hidden'));byId('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='dashboard')renderDashboard();if(page==='inventory')renderInventory();if(page==='profile')fillProfile()}
+function renderDashboard(){const ps=db.products;byId('stat-products').textContent=ps.length;byId('stat-units').textContent=ps.reduce((a,p)=>a+Number(p.quantity),0);byId('stat-low').textContent=ps.filter(p=>status(p)==='low').length;byId('stat-out').textContent=ps.filter(p=>status(p)==='out').length;const alert=ps.filter(p=>status(p)!=='ok');byId('dashboard-alerts').innerHTML=alert.length?alert.map(p=>`<tr data-cy="alert-row"><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${p.quantity}</td><td>${statusHTML(status(p))}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Nenhum produto exige atenção.</td></tr>'}
+function renderInventory(){const q=byId('inventory-search').value.trim().toLowerCase(),cat=byId('inventory-category').value,st=byId('inventory-status').value;const ps=db.products.filter(p=>(!q||p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!st||status(p)===st));byId('inventory-body').innerHTML=ps.length?ps.map(p=>`<tr data-cy="product-row" data-product-id="${p.id}"><td><b>${esc(p.name)}</b><br><small>${esc(p.sku)}</small></td><td>${esc(p.category)}</td><td><span class="stock-number">${p.quantity}</span></td><td>${p.minimum}</td><td>${money(p.price)}</td><td>${statusHTML(status(p))}</td><td><div class="actions"><button class="btn secondary small" data-cy="edit-product" data-action="edit" data-id="${p.id}">Editar</button><button class="btn secondary small" data-cy="adjust-stock" data-action="stock" data-id="${p.id}">Qtd.</button><button class="btn danger small" data-cy="delete-product" data-action="delete" data-id="${p.id}">Excluir</button></div></td></tr>`).join(''):'<tr><td colspan="7" class="empty" data-cy="inventory-empty">Nenhum produto encontrado.</td></tr>';byId('inventory-count').textContent=`Exibindo ${ps.length} de ${db.products.length} produto(s).`}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetProductForm(){byId('product-form').reset();byId('product-id').value='';byId('product-form-title').textContent='Cadastro de produto';byId('product-feedback').textContent=''}
+function editProduct(id){const p=db.products.find(x=>x.id===id);if(!p)return;byId('product-id').value=p.id;byId('product-name').value=p.name;byId('product-sku').value=p.sku;byId('product-category').value=p.category;byId('product-supplier').value=p.supplier;byId('product-quantity').value=p.quantity;byId('product-minimum').value=p.minimum;byId('product-price').value=p.price;byId('product-location').value=p.location;byId('product-form-title').textContent='Editar produto';byId('product-feedback').textContent='Atualize os campos desejados e salve.';navigate('product-form')}
+function fillProfile(){const u=currentUser();if(!u)return;byId('profile-name').value=u.name;byId('profile-email').value=u.email;byId('profile-role').value=u.role;byId('profile-password').value='';byId('profile-confirm').value='';byId('profile-error').textContent='';byId('profile-feedback').textContent=''}
+byId('go-register').onclick=()=>showScreen('register-screen');byId('back-login').onclick=()=>showScreen('login-screen');
+byId('login-form').addEventListener('submit',e=>{e.preventDefault();const email=byId('login-email').value.trim().toLowerCase(),password=byId('login-password').value;const u=db.users.find(x=>x.email.toLowerCase()===email&&x.password===password);if(!u){byId('login-error').textContent='E-mail ou senha inválidos.';return}db.currentUserId=u.id;saveDB();byId('login-error').textContent='';openApp()});
+byId('register-form').addEventListener('submit',e=>{e.preventDefault();const name=byId('register-name').value.trim(),email=byId('register-email').value.trim().toLowerCase(),role=byId('register-role').value,password=byId('register-password').value,confirm=byId('register-confirm').value;const err=byId('register-error');if(password!==confirm){err.textContent='As senhas não coincidem.';return}if(db.users.some(u=>u.email.toLowerCase()===email)){err.textContent='Já existe um usuário com este e-mail.';return}db.users.push({id:db.nextUserId++,name,email,role,password});saveDB();byId('register-form').reset();err.textContent='';showScreen('login-screen');byId('login-email').value=email;showToast('Usuário cadastrado com sucesso!')});
+byId('logout-button').onclick=()=>{db.currentUserId=null;saveDB();byId('login-form').reset();showScreen('login-screen')};
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+byId('dashboard-new-product').onclick=()=>{resetProductForm();navigate('product-form')};byId('inventory-new-product').onclick=()=>{resetProductForm();navigate('product-form')};byId('shortcut-inventory').onclick=()=>navigate('inventory');byId('shortcut-profile').onclick=()=>navigate('profile');byId('product-cancel').onclick=()=>{resetProductForm();navigate('inventory')};
+byId('product-form').addEventListener('submit',e=>{e.preventDefault();const id=Number(byId('product-id').value),sku=byId('product-sku').value.trim().toUpperCase();if(db.products.some(p=>p.sku.toUpperCase()===sku&&p.id!==id)){byId('product-feedback').textContent='Já existe um produto cadastrado com este SKU.';return}const p={id:id||db.nextProductId++,name:byId('product-name').value.trim(),sku,category:byId('product-category').value,supplier:byId('product-supplier').value.trim(),quantity:Number(byId('product-quantity').value),minimum:Number(byId('product-minimum').value),price:Number(byId('product-price').value),location:byId('product-location').value.trim()};if(id){db.products=db.products.map(x=>x.id===id?p:x)}else db.products.push(p);saveDB();resetProductForm();navigate('inventory');showToast(id?'Produto atualizado com sucesso!':'Produto cadastrado com sucesso!')});
+['inventory-search','inventory-category','inventory-status'].forEach(id=>byId(id).addEventListener(id==='inventory-search'?'input':'change',renderInventory));
+byId('clear-filters').onclick=()=>{byId('inventory-search').value='';byId('inventory-category').value='';byId('inventory-status').value='';renderInventory()};
+byId('inventory-body').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const id=Number(b.dataset.id),action=b.dataset.action,p=db.products.find(x=>x.id===id);if(!p)return;if(action==='edit')editProduct(id);if(action==='stock'){const val=prompt(`Quantidade atual: ${p.quantity}\nInforme a nova quantidade:`,p.quantity);if(val===null)return;if(val.trim()===''||!Number.isInteger(Number(val))||Number(val)<0){showToast('Informe uma quantidade inteira igual ou maior que zero.');return}p.quantity=Number(val);saveDB();renderInventory();showToast('Estoque atualizado!')}if(action==='delete'){if(confirm(`Deseja excluir o produto "${p.name}"?`)){db.products=db.products.filter(x=>x.id!==id);saveDB();renderInventory();showToast('Produto excluído.')}}});
+byId('profile-form').addEventListener('submit',e=>{e.preventDefault();const u=currentUser(),name=byId('profile-name').value.trim(),email=byId('profile-email').value.trim().toLowerCase(),password=byId('profile-password').value,confirm=byId('profile-confirm').value;if(password&&password!==confirm){byId('profile-error').textContent='A confirmação da senha não confere.';return}if(db.users.some(x=>x.email.toLowerCase()===email&&x.id!==u.id)){byId('profile-error').textContent='Este e-mail já está em uso por outro usuário.';return}u.name=name;u.email=email;if(password)u.password=password;saveDB();byId('top-user-name').textContent=u.name;byId('user-avatar').textContent=u.name.charAt(0).toUpperCase();byId('profile-error').textContent='';byId('profile-feedback').textContent='Dados atualizados com sucesso!';showToast('Seus dados foram atualizados.')});
+if(!localStorage.getItem(KEY)){saveDB()}if(db.currentUserId&&currentUser())openApp();else showScreen('login-screen');
+</script>
+</body>
+</html>

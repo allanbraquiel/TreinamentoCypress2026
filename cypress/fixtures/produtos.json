@@ -1,0 +1,28 @@
+{
+  "valido": {
+    "nome": "Teclado sem fio",
+    "sku": "TEC-100",
+    "categoria": "Informática",
+    "fornecedor": "Tech Distribuidora",
+    "quantidade": 10,
+    "minimo": 3,
+    "preco": 199.9,
+    "localizacao": "Corredor D - Prateleira 1"
+  },
+  "minimos": {
+    "nome": "Caneta esferográfica",
+    "sku": "CAN-200",
+    "categoria": "Escritório",
+    "quantidade": 0,
+    "minimo": 0,
+    "preco": 2.5
+  },
+  "skuDuplicado": {
+    "nome": "Notebook reserva",
+    "sku": "note-001",
+    "categoria": "Informática",
+    "quantidade": 1,
+    "minimo": 1,
+    "preco": 100
+  }
+}

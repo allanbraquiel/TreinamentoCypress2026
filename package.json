@@ -1,0 +1,24 @@
+{
+  "name": "treinamentocypress2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desafio final da capacitação interna: automação E2E com Cypress para o StockFlow",
+  "scripts": {
+    "serve": "node scripts/serve.js",
+    "cy:open": "node scripts/run-e2e.js open",
+    "cy:run": "node scripts/run-e2e.js run",
+    "test": "node scripts/run-e2e.js run",
+    "test:headed": "node scripts/run-e2e.js run --browser chrome --headed"
+  },
+  "keywords": [
+    "cypress",
+    "e2e",
+    "testes-automatizados",
+    "page-object"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^16.5.0"
+  }
+}

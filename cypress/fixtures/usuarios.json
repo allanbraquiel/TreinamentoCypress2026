@@ -1,0 +1,18 @@
+{
+  "valido": {
+    "email": "admin@stockflow.com",
+    "senha": "123456"
+  },
+  "senhaIncorreta": {
+    "email": "admin@stockflow.com",
+    "senha": "senha-errada"
+  },
+  "emailInexistente": {
+    "email": "ninguem@stockflow.com",
+    "senha": "123456"
+  },
+  "emailMaiusculo": {
+    "email": "ADMIN@STOCKFLOW.COM",
+    "senha": "123456"
+  }
+}
